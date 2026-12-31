@@ -40,7 +40,7 @@ jobs:
       - name: Write app (index.html)
         run: |
           mkdir -p www
-          gunzip -c najma-app.html.gz > www/index.html
+          cat najma-app.html.gz.part1 najma-app.html.gz.part2 | gunzip -c > www/index.html
           # repository that the in-app updater checks (GitHub Releases)
           sed -i "s#__NAJMA_REPO__#${{ github.repository }}#g" www/index.html
           grep -q "${{ github.repository }}" www/index.html || { echo "updater repo placeholder missing in najma-app.html.gz"; exit 1; }
